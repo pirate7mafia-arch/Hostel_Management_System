@@ -1,0 +1,234 @@
+{% extends 'base.html' %}
+{% block title %}My Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- Dashboard Header -->
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-tachometer-alt"></i> Student Dashboard</h1>
+        <p>Welcome back, <strong>{{ student.name }}</strong>! Here's your overview.</p>
+    </div>
+</div>
+
+<section class="section">
+<div class="container">
+
+    <!-- ===== ROW 1: Profile + Info Cards ===== -->
+    <div class="dashboard-top">
+
+        <!-- Profile Card -->
+        <div class="profile-card">
+            <div class="profile-avatar">
+                {{ student.name[0] }}{{ student.name.split(' ')[1][0] if student.name.split(' ')|length > 1 else '' }}
+            </div>
+            <h3>{{ student.name }}</h3>
+            <p class="profile-roll">{{ student.roll_no }}</p>
+            <div class="profile-details">
+                <div class="profile-detail-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>{{ student.course }} - {{ student.year }}</span>
+                </div>
+                <div class="profile-detail-item">
+                    <i class="fas fa-door-open"></i>
+                    <span>Room: {{ student.room_no }}</span>
+                </div>
+                <div class="profile-detail-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>{{ student.city }}, {{ student.state }}</span>
+                </div>
+                <div class="profile-detail-item">
+                    <i class="fas fa-phone"></i>
+                    <span>{{ student.contact }}</span>
+                </div>
+                <div class="profile-detail-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>{{ student.email }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Cards on the Right -->
+        <div class="info-cards">
+
+            <!-- Room Card -->
+            <div class="info-card room-card">
+                <div class="info-card-icon">
+                    <i class="fas fa-door-open"></i>
+                </div>
+                <div class="info-card-text">
+                    <span class="info-card-label">Room Number</span>
+                    <span class="info-card-value">{{ student.room_no }}</span>
+                    <span class="info-card-sub">Block {{ student.block }}</span>
+                </div>
+            </div>
+
+            <!-- Fee Card -->
+            <div class="info-card {% if fee and fee.status == 'Paid' %}fee-paid{% else %}fee-pending{% endif %}">
+                <div class="info-card-icon">
+                    <i class="fas fa-indian-rupee-sign"></i>
+                </div>
+                <div class="info-card-text">
+                    <span class="info-card-label">Fee Status</span>
+                    {% if fee %}
+                        <span class="info-card-value">
+                            {{ fee.status }}
+                            {% if fee.status == 'Paid' %}
+                                <i class="fas fa-check-circle" style="color:#28a745;"></i>
+                            {% else %}
+                                <i class="fas fa-times-circle" style="color:#dc3545;"></i>
+                            {% endif %}
+                        </span>
+                        <span class="info-card-sub">₹{{ fee.paid_amount }} / ₹{{ fee.total_fee }}</span>
+                    {% else %}
+                        <span class="info-card-value">Not Found</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Attendance Card -->
+            <div class="info-card attendance-card">
+                <div class="info-card-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="info-card-text">
+                    <span class="info-card-label">Attendance</span>
+                    {% if attendance %}
+                        <span class="info-card-value">{{ attendance.percentage }}%</span>
+                        <span class="info-card-sub">{{ attendance.present_days }} / {{ attendance.total_days }} Days</span>
+                    {% else %}
+                        <span class="info-card-value">N/A</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Leave Balance Card -->
+            <div class="info-card leave-card">
+                <div class="info-card-icon">
+                    <i class="fas fa-calendar-minus"></i>
+                </div>
+                <div class="info-card-text">
+                    <span class="info-card-label">Leave Balance</span>
+                    {% if attendance %}
+                        <span class="info-card-value">{{ attendance.leave_balance }} Days</span>
+                        <span class="info-card-sub">Remaining for this month</span>
+                    {% else %}
+                        <span class="info-card-value">N/A</span>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== ROW 2: Attendance Progress Bar ===== -->
+    {% if attendance %}
+    <div class="attendance-section card">
+        <h3 class="card-title"><i class="fas fa-chart-bar"></i> Attendance Overview - {{ attendance.month }}</h3>
+        <div class="progress-bar-wrap">
+            <div class="progress-bar-label">
+                <span>Present: {{ attendance.present_days }} days</span>
+                <span>Absent: {{ attendance.total_days - attendance.present_days }} days</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill
+                    {% if attendance.percentage >= 75 %}progress-good
+                    {% elif attendance.percentage >= 60 %}progress-warn
+                    {% else %}progress-bad{% endif %}"
+                    style="width: {{ attendance.percentage }}%;">
+                    {{ attendance.percentage }}%
+                </div>
+            </div>
+            {% if attendance.percentage >= 75 %}
+                <p class="att-msg good"><i class="fas fa-check-circle"></i> Good attendance! Keep it up.</p>
+            {% elif attendance.percentage >= 60 %}
+                <p class="att-msg warn"><i class="fas fa-exclamation-triangle"></i> Attendance is below 75%. Please attend regularly.</p>
+            {% else %}
+                <p class="att-msg bad"><i class="fas fa-times-circle"></i> Critical! Attendance is very low. Contact the warden.</p>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ===== ROW 3: Full Profile Details ===== -->
+    <div class="card" style="margin-top:2rem;">
+        <h3 class="card-title"><i class="fas fa-user"></i> My Full Profile</h3>
+        <div class="detail-grid">
+            <div class="detail-item">
+                <span class="detail-label">Full Name</span>
+                <span class="detail-value">{{ student.name }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Roll Number</span>
+                <span class="detail-value">{{ student.roll_no }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Father's Name</span>
+                <span class="detail-value">{{ student.father_name }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Contact</span>
+                <span class="detail-value">{{ student.contact }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Email</span>
+                <span class="detail-value">{{ student.email }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Course</span>
+                <span class="detail-value">{{ student.course }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Year</span>
+                <span class="detail-value">{{ student.year }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Room Number</span>
+                <span class="detail-value">{{ student.room_no }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Hostel Block</span>
+                <span class="detail-value">Block {{ student.block }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Joining Date</span>
+                <span class="detail-value">{{ student.joining_date }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">City</span>
+                <span class="detail-value">{{ student.city }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">State</span>
+                <span class="detail-value">{{ student.state }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ROW 4: Quick Links ===== -->
+    <div class="card" style="margin-top:2rem;">
+        <h3 class="card-title"><i class="fas fa-th"></i> Quick Actions</h3>
+        <div class="quick-links">
+            <a href="{{ url_for('mess_menu') }}" class="quick-link-card">
+                <i class="fas fa-utensils"></i>
+                <span>View Mess Menu</span>
+            </a>
+            <a href="{{ url_for('complaints') }}" class="quick-link-card">
+                <i class="fas fa-tools"></i>
+                <span>Submit Complaint</span>
+            </a>
+            <a href="{{ url_for('notices') }}" class="quick-link-card">
+                <i class="fas fa-bullhorn"></i>
+                <span>View Notices</span>
+            </a>
+            <a href="{{ url_for('contact') }}" class="quick-link-card">
+                <i class="fas fa-envelope"></i>
+                <span>Contact Warden</span>
+            </a>
+        </div>
+    </div>
+
+</div>
+</section>
+
+{% endblock %}

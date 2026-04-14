@@ -1,0 +1,22 @@
+[
+    {
+        "id": "BCA2023001",
+        "password": "pass123",
+        "role": "student"
+    },
+    {
+        "id": "BCA2023002",
+        "password": "pass456",
+        "role": "student"
+    },
+    {
+        "id": "BCA2023003",
+        "password": "pass789",
+        "role": "student"
+    },
+    {
+        "id": "ADMIN01",
+        "password": "admin123",
+        "role": "admin"
+    }
+]

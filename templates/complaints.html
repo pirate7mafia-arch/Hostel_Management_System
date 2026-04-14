@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+{% block title %}Complaints{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-tools"></i> Complaint System</h1>
+        <p>Submit your complaint and we'll resolve it as soon as possible.</p>
+    </div>
+</div>
+
+<section class="section">
+<div class="container">
+
+    <!-- Complaint Submission Form -->
+    <div class="card">
+        <h3 class="card-title"><i class="fas fa-plus-circle"></i> Submit a New Complaint</h3>
+
+        <form action="{{ url_for('complaints') }}" method="POST" id="complaintForm">
+
+            <div class="form-row">
+                <!-- Student Name -->
+                <div class="form-group">
+                    <label class="form-label">Student Name <span style="color:red;">*</span></label>
+                    <input type="text" name="student_name" class="form-input"
+                           value="{{ student.name if student else '' }}"
+                           placeholder="Your full name" required>
+                </div>
+
+                <!-- Roll Number -->
+                <div class="form-group">
+                    <label class="form-label">Roll Number <span style="color:red;">*</span></label>
+                    <input type="text" name="roll_no" class="form-input"
+                           value="{{ student.roll_no if student else '' }}"
+                           placeholder="Your roll number" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <!-- Room Number -->
+                <div class="form-group">
+                    <label class="form-label">Room Number</label>
+                    <input type="text" name="room_no" class="form-input"
+                           value="{{ student.room_no if student else '' }}"
+                           placeholder="e.g. A-101">
+                </div>
+
+                <!-- Category Dropdown -->
+                <div class="form-group">
+                    <label class="form-label">Category <span style="color:red;">*</span></label>
+                    <select name="category" class="form-input form-select" required>
+                        <option value="">-- Select Category --</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Plumbing">Plumbing</option>
+                        <option value="Electrical">Electrical</option>
+                        <option value="Mess Food">Mess Food</option>
+                        <option value="Cleanliness">Cleanliness</option>
+                        <option value="Noise">Noise</option>
+                        <option value="Security">Security</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Complaint Title -->
+            <div class="form-group">
+                <label class="form-label">Complaint Title <span style="color:red;">*</span></label>
+                <input type="text" name="title" class="form-input"
+                       placeholder="Brief title of your complaint (e.g. Broken Fan)" required>
+            </div>
+
+            <!-- Detailed Description -->
+            <div class="form-group">
+                <label class="form-label">Detailed Description <span style="color:red;">*</span></label>
+                <textarea name="description" class="form-input form-textarea"
+                    placeholder="Describe the problem in detail..." required></textarea>
+            </div>
+
+            <!-- Urgency Level -->
+            <div class="form-group">
+                <label class="form-label">Urgency Level</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="urgency" value="Low" checked>
+                        <span class="radio-btn low">Low</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="urgency" value="Medium">
+                        <span class="radio-btn medium">Medium</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="urgency" value="High">
+                        <span class="radio-btn high">High</span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i> Submit Complaint
+            </button>
+
+        </form>
+    </div>
+
+    <!-- My Complaints Table -->
+    <div class="card" style="margin-top:2rem;">
+        <h3 class="card-title"><i class="fas fa-list"></i> My Complaints</h3>
+
+        {% if my_complaints %}
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Sr. No.</th>
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Title</th>
+                            <th>Urgency</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for complaint in my_complaints %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ complaint.date }}</td>
+                            <td>{{ complaint.category }}</td>
+                            <td>{{ complaint.title }}</td>
+                            <td>
+                                <span class="badge
+                                    {% if complaint.urgency == 'High' %}badge-red
+                                    {% elif complaint.urgency == 'Medium' %}badge-orange
+                                    {% else %}badge-green{% endif %}">
+                                    {{ complaint.urgency }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge
+                                    {% if complaint.status == 'Pending' %}badge-orange
+                                    {% elif complaint.status == 'In Progress' %}badge-blue
+                                    {% else %}badge-green{% endif %}">
+                                    {% if complaint.status == 'Pending' %}
+                                        <i class="fas fa-clock"></i>
+                                    {% elif complaint.status == 'In Progress' %}
+                                        <i class="fas fa-spinner"></i>
+                                    {% else %}
+                                        <i class="fas fa-check"></i>
+                                    {% endif %}
+                                    {{ complaint.status }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-inbox fa-3x" style="color:#ccc;"></i>
+                <p>No complaints submitted yet. Use the form above to submit one.</p>
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+</section>
+{% endblock %}

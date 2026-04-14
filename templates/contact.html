@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-envelope"></i> Contact Us</h1>
+        <p>We are here to help! Reach out to us anytime.</p>
+    </div>
+</div>
+
+<section class="section">
+<div class="container">
+
+    <div class="contact-grid">
+
+        <!-- Left Column: Contact Info + Map -->
+        <div class="contact-info-col">
+
+            <h2 class="section-title" style="text-align:left; font-size:1.8rem;">Get In Touch</h2>
+
+            <div class="contact-info-cards">
+                <div class="contact-info-item">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+91 90123 45678 </p>
+                        <p>+91 87654 32109 (Emergency)</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-icon" style="background:#FFF3E0; color:#F5A623;"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>info@nivasync.com</p>
+                        <p>warden@nivasync.com</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-icon" style="background:#E8F5E9; color:#28a745;"><i class="fas fa-location-dot"></i></div>
+                    <div>
+                        <h4>Address</h4>
+                        <p>6M73+HR6, Mundra Road, Dist, near Changleshwar Mahadev Temple, Bhuj, Gujarat 370015 </p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-icon" style="background:#F3E5F5; color:#9c27b0;"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <h4>Office Hours</h4>
+                        <p>Monday - Saturday: 9:00 AM - 6:00 PM</p>
+                        <p>Sunday: 10:00 AM - 2:00 PM</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Google Maps Placeholder -->
+            <div class="map-placeholder">
+                <iframe
+                    src="https://www.google.com/maps?q=KSKV%20Kachchh%20University%20Bhuj&output=embed"
+                    width="100%"
+                    height="220"
+                    style="border:0; border-radius:10px;"
+                    allowfullscreen=""
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+
+        <!-- Right Column: Contact Form -->
+        <div class="contact-form-col">
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-paper-plane"></i> Send Us a Message</h3>
+
+                <form action="{{ url_for('contact') }}" method="POST" id="contactForm">
+
+                    <div class="form-group">
+                        <label class="form-label">Your Name <span style="color:red;">*</span></label>
+                        <input type="text" name="name" class="form-input" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Roll Number</label>
+                        <input type="text" name="roll_no" class="form-input" placeholder="Enter roll number (optional)">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email <span style="color:red;">*</span></label>
+                        <input type="email" name="email" class="form-input" placeholder="Enter your email address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Subject <span style="color:red;">*</span></label>
+                        <select name="subject" class="form-input form-select" required>
+                            <option value="">-- Select Subject --</option>
+                            <option value="Fee Payment Query">Fee Payment Query</option>
+                            <option value="Room Allotment">Room Allotment</option>
+                            <option value="Maintenance Request">Maintenance Request</option>
+                            <option value="Mess Complaint">Mess Complaint</option>
+                            <option value="Leave Application">Leave Application</option>
+                            <option value="General Inquiry">General Inquiry</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Message <span style="color:red;">*</span></label>
+                        <textarea name="message" class="form-input form-textarea" placeholder="Write your message here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%;">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+{% endblock %}

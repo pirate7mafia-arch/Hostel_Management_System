@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - NivasSync</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-page">
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="toast-container">
+                {% for category, message in messages %}
+                    <div class="toast toast-{{ category }}">
+                        {% if category == 'success' %}
+                            <i class="fas fa-check-circle"></i>
+                        {% else %}
+                            <i class="fas fa-exclamation-circle"></i>
+                        {% endif %}
+                        {{ message }}
+                        <button onclick="this.parentElement.style.display='none'" class="toast-close">&times;</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Login Background -->
+    <div class="login-bg">
+        <!-- Animated Circles in Background -->
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
+    <div class="login-container">
+
+        <!-- Login Card -->
+        <div class="login-card">
+
+            <!-- Logo at Top -->
+            <div class="login-logo">
+                <i class="fas fa-building"></i>
+                <span>NivasSync</span>
+            </div>
+            <p class="login-subtitle">Smart Hostel Management System</p>
+
+            <!-- Tab Switcher: Student | Admin -->
+            <div class="login-tabs">
+                <button class="tab-btn active" id="student-tab" onclick="switchTab('student')">
+                    <i class="fas fa-user-graduate"></i> Student Login
+                </button>
+                <button class="tab-btn" id="admin-tab" onclick="switchTab('admin')">
+                    <i class="fas fa-user-shield"></i> Admin Login
+                </button>
+            </div>
+
+            <!-- Login Form -->
+            <form action="{{ url_for('login') }}" method="POST" id="loginForm">
+
+                <!-- Hidden field to send which tab is selected -->
+                <input type="hidden" name="role" id="role-field" value="student">
+
+                <!-- ID Field -->
+                <div class="form-group">
+                    <label class="form-label" id="id-label">
+                        <i class="fas fa-id-card"></i> Roll Number
+                    </label>
+                    <input type="text"
+                           name="user_id"
+                           id="user-id-field"
+                           class="form-input"
+                           placeholder="Enter Roll Number (e.g. BCA2023001)"
+                           required>
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <div class="password-wrap">
+                        <input type="password"
+                               name="password"
+                               id="password-field"
+                               class="form-input"
+                               placeholder="Enter your password"
+                               required>
+                        <!-- Eye icon to show/hide password -->
+                        <span class="eye-icon" onclick="togglePassword()">
+                            <i class="fas fa-eye" id="eye-icon"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Remember Me + Forgot Password -->
+                <div class="login-options">
+                    <label class="remember-me">
+                        <input type="checkbox" name="remember"> Remember Me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot Password?</a>
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" class="btn btn-primary login-btn" id="login-btn" onclick="showLoading()">
+                    <span id="btn-text"><i class="fas fa-sign-in-alt"></i> Login</span>
+                    <span id="btn-loading" style="display:none;">
+                        <i class="fas fa-spinner fa-spin"></i> Logging in...
+                    </span>
+                </button>
+
+            </form>
+
+            <!-- Demo Credentials Box -->
+            <div class="demo-box">
+                <p><strong><i class="fas fa-info-circle"></i> Demo Login Credentials:</strong></p>
+                <p>Student ID: <code>BCA2023001</code> | Password: <code>pass123</code></p>
+                <p>Admin ID: &nbsp;&nbsp;<code>ADMIN01</code>&nbsp;&nbsp;&nbsp;&nbsp; | Password: <code>admin123</code></p>
+            </div>
+
+            <!-- Back to Home -->
+            <div class="back-home">
+                <a href="{{ url_for('index') }}">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // Switch between Student and Admin login tab
+        function switchTab(role) {
+            var studentTab = document.getElementById('student-tab');
+            var adminTab   = document.getElementById('admin-tab');
+            var roleField  = document.getElementById('role-field');
+            var idLabel    = document.getElementById('id-label');
+            var idField    = document.getElementById('user-id-field');
+
+            if (role === 'student') {
+                studentTab.classList.add('active');
+                adminTab.classList.remove('active');
+                roleField.value  = 'student';
+                idLabel.innerHTML = '<i class="fas fa-id-card"></i> Roll Number';
+                idField.placeholder = 'Enter Roll Number (e.g. BCA2023001)';
+            } else {
+                adminTab.classList.add('active');
+                studentTab.classList.remove('active');
+                roleField.value  = 'admin';
+                idLabel.innerHTML = '<i class="fas fa-id-badge"></i> Admin ID';
+                idField.placeholder = 'Enter Admin ID (e.g. ADMIN01)';
+            }
+        }
+
+        // Show/Hide Password
+        function togglePassword() {
+            var field   = document.getElementById('password-field');
+            var eyeIcon = document.getElementById('eye-icon');
+            if (field.type === 'password') {
+                field.type = 'text';
+                eyeIcon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                field.type = 'password';
+                eyeIcon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        // Show loading spinner on login button
+        function showLoading() {
+            document.getElementById('btn-text').style.display    = 'none';
+            document.getElementById('btn-loading').style.display = 'inline';
+        }
+    </script>
+</body>
+</html>

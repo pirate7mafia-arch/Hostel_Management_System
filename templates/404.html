@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Page Not Found{% endblock %}
+
+{% block content %}
+<div style="text-align:center; padding:6rem 2rem;">
+    <i class="fas fa-exclamation-triangle fa-5x" style="color:#F5A623; margin-bottom:1rem;"></i>
+    <h1 style="font-size:5rem; color:#1A3C6E; font-weight:800;">404</h1>
+    <h2 style="color:#333; margin-bottom:1rem;">Page Not Found</h2>
+    <p style="color:#666; margin-bottom:2rem;">Oops! The page you are looking for does not exist.</p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">
+        <i class="fas fa-home"></i> Go Back to Home
+    </a>
+</div>
+{% endblock %}

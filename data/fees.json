@@ -1,0 +1,29 @@
+[
+    {
+        "roll_no": "BCA2023001",
+        "total_fee": 45000,
+        "paid_amount": 45000,
+        "status": "Paid",
+        "due_date": "2024-07-31",
+        "paid_date": "2024-07-10",
+        "receipt_no": "RCP2024001"
+    },
+    {
+        "roll_no": "BCA2023002",
+        "total_fee": 45000,
+        "paid_amount": 20000,
+        "status": "Pending",
+        "due_date": "2024-07-31",
+        "paid_date": "",
+        "receipt_no": ""
+    },
+    {
+        "roll_no": "BCA2023003",
+        "total_fee": 45000,
+        "paid_amount": 45000,
+        "status": "Paid",
+        "due_date": "2024-07-31",
+        "paid_date": "2024-07-05",
+        "receipt_no": "RCP2024003"
+    }
+]

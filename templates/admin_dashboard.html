@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-user-shield"></i> Admin Dashboard</h1>
+        <p>Welcome, Admin! Here is a complete overview of NivasSync Hostel.</p>
+    </div>
+</div>
+
+<section class="section">
+<div class="container">
+
+    <!-- Stats Row -->
+    <div class="admin-stats">
+        <div class="admin-stat-card blue">
+            <i class="fas fa-users fa-2x"></i>
+            <h3>{{ students|length }}</h3>
+            <p>Total Students</p>
+        </div>
+        <div class="admin-stat-card orange">
+            <i class="fas fa-tools fa-2x"></i>
+            <h3>{{ pending_complaints }}</h3>
+            <p>Pending Complaints</p>
+        </div>
+        <div class="admin-stat-card red">
+            <i class="fas fa-indian-rupee-sign fa-2x"></i>
+            <h3>{{ pending_fees }}</h3>
+            <p>Pending Fees</p>
+        </div>
+        <div class="admin-stat-card green">
+            <i class="fas fa-bullhorn fa-2x"></i>
+            <h3>{{ notices|length }}</h3>
+            <p>Active Notices</p>
+        </div>
+    </div>
+
+    <!-- All Students Table -->
+    <div class="card" style="margin-top:2rem;">
+        <h3 class="card-title"><i class="fas fa-users"></i> All Students</h3>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Roll No.</th>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Year</th>
+                        <th>Room</th>
+                        <th>Contact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td><strong>{{ student.roll_no }}</strong></td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.course }}</td>
+                        <td>{{ student.year }}</td>
+                        <td>{{ student.room_no }}</td>
+                        <td>{{ student.contact }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- All Complaints Table -->
+    <div class="card" style="margin-top:2rem;">
+        <h3 class="card-title"><i class="fas fa-tools"></i> All Complaints</h3>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student</th>
+                        <th>Room</th>
+                        <th>Category</th>
+                        <th>Title</th>
+                        <th>Urgency</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for complaint in complaints %}
+                    <tr>
+                        <td>#{{ complaint.id }}</td>
+                        <td>{{ complaint.student_name }}</td>
+                        <td>{{ complaint.room_no }}</td>
+                        <td>{{ complaint.category }}</td>
+                        <td>{{ complaint.title }}</td>
+                        <td>
+                            <span class="badge
+                                {% if complaint.urgency == 'High' %}badge-red
+                                {% elif complaint.urgency == 'Medium' %}badge-orange
+                                {% else %}badge-green{% endif %}">
+                                {{ complaint.urgency }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge
+                                {% if complaint.status == 'Pending' %}badge-orange
+                                {% elif complaint.status == 'In Progress' %}badge-blue
+                                {% else %}badge-green{% endif %}">
+                                {{ complaint.status }}
+                            </span>
+                        </td>
+                        <td>{{ complaint.date }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</section>
+{% endblock %}

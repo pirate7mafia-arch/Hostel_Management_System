@@ -1,0 +1,276 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+    <div class="container hero-container">
+
+        <!-- Left: Text Content -->
+        <div class="hero-text">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i> #1 Hostel Management System
+            </div>
+            <h1 class="hero-title">
+                Smart Hostel Living,<br>
+                <span class="highlight">Simplified</span>
+            </h1>
+            <p class="hero-desc">
+                NivasSync makes hostel life easier for students and wardens.
+                Manage rooms, attendance, mess menus, complaints, and fees —
+                all in one place.
+            </p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('login') }}" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i> Get Started
+                </a>
+                <a href="{{ url_for('about') }}" class="btn btn-outline">
+                    <i class="fas fa-info-circle"></i> Learn More
+                </a>
+            </div>
+        </div>
+
+        <!-- Right: Illustration Card -->
+        <div class="hero-image">
+            <div class="hero-card-mockup">
+                <div class="mockup-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="mockup-title">NivasSync Dashboard</span>
+                </div>
+                <div class="mockup-body">
+                    <div class="mockup-row">
+                        <div class="mockup-stat blue"><i class="fas fa-users"></i><br><strong>528</strong><br>Students</div>
+                        <div class="mockup-stat orange"><i class="fas fa-door-open"></i><br><strong>1200+</strong><br>Rooms</div>
+                        <div class="mockup-stat green"><i class="fas fa-check-circle"></i><br><strong>95%</strong><br>Attendance</div>
+                    </div>
+                    <div class="mockup-notice">
+                        <i class="fas fa-bell"></i>
+                        <span> Exam Notice: Semester exams from Aug 1st</span>
+                    </div>
+                    <div class="mockup-menu">
+                        <i class="fas fa-utensils"></i>
+                        <span> Today's Lunch: Dal Tadka, Roti, Rice</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===== STATS BAR ===== -->
+<section class="stats-bar">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <i class="fas fa-arrow-trend-up stat-icon"></i>
+                <div>
+                    <h3>500+</h3>
+                    <p>Students</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-arrow-trend-up stat-icon"></i>
+                <div>
+                    <h3>10</h3>
+                    <p>Hostel Blocks</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-arrow-trend-up stat-icon"></i>
+                <div>
+                    <h3>1200+</h3>
+                    <p>Rooms</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-arrow-trend-up stat-icon"></i>
+                <div>
+                    <h3>3</h3>
+                    <p>Mess Halls</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-arrow-trend-up stat-icon"></i>
+                <div>
+                    <h3>24/7</h3>
+                    <p>Support</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FEATURES SECTION ===== -->
+<section class="features section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Everything You Need</h2>
+            <p class="section-subtitle">NivasSync comes packed with powerful features to make hostel management easy and efficient.</p>
+        </div>
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon" style="background:#E3F2FD; color:#1A3C6E;">
+                    <i class="fas fa-door-open"></i>
+                </div>
+                <h3>Room Allocation</h3>
+                <p>Easily assign and manage rooms for all students. Track availability in real-time.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon" style="background:#FFF3E0; color:#F5A623;">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3>Attendance Tracking</h3>
+                <p>Monitor student attendance with monthly reports and percentage calculations.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon" style="background:#E8F5E9; color:#28a745;">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h3>Mess Management</h3>
+                <p>Display weekly mess menus and collect food feedback from students easily.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon" style="background:#FCE4EC; color:#dc3545;">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h3>Complaint System</h3>
+                <p>Students can submit maintenance, plumbing, and other complaints online.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon" style="background:#F3E5F5; color:#9c27b0;">
+                    <i class="fas fa-indian-rupee-sign"></i>
+                </div>
+                <h3>Fee Tracking</h3>
+                <p>Track fee payment status for every student with due date alerts.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon" style="background:#E0F2F1; color:#00796b;">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+                <h3>Notice Board</h3>
+                <p>Post and view hostel notices, exam alerts, and event announcements.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== HOSTEL HIGHLIGHTS ===== -->
+<section class="highlights section" style="background:#f8f9fa;">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Hostel Highlights</h2>
+            <p class="section-subtitle">Experience the best of hostel life at NivasSync</p>
+        </div>
+
+        <div class="highlights-grid">
+            <div class="highlight-card">
+                <div class="highlight-img" style="background:linear-gradient(135deg,#1A3C6E,#2563EB);">
+                    <i class="fas fa-bed fa-4x" style="color:white; opacity:0.7;"></i>
+                </div>
+                <div class="highlight-info">
+                    <h3>Modern Rooms</h3>
+                    <p>Comfortable, well-furnished rooms with study table, WiFi, and proper ventilation.</p>
+                </div>
+            </div>
+            <div class="highlight-card">
+                <div class="highlight-img" style="background:linear-gradient(135deg,#F5A623,#f97316);">
+                    <i class="fas fa-utensils fa-4x" style="color:white; opacity:0.7;"></i>
+                </div>
+                <div class="highlight-info">
+                    <h3>Hygienic Mess</h3>
+                    <p>Nutritious and hygienic food served 4 times a day with a rotating weekly menu.</p>
+                </div>
+            </div>
+            <div class="highlight-card">
+                <div class="highlight-img" style="background:linear-gradient(135deg,#28a745,#10b981);">
+                    <i class="fas fa-football fa-4x" style="color:white; opacity:0.7;"></i>
+                </div>
+                <div class="highlight-info">
+                    <h3>Sports Facilities</h3>
+                    <p>Cricket ground, badminton court, table tennis, chess, and indoor games for students.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">What Students Say</h2>
+            <p class="section-subtitle">Real feedback from our hostel residents</p>
+        </div>
+
+        <div class="testimonials-grid">
+
+            <div class="testimonial-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"NivasSync made it so easy to submit complaints online. My fan issue was resolved within a day!"</p>
+                <div class="testimonial-author">
+                    <div class="avatar">AS</div>
+                    <div>
+                        <strong>Arjun Sharma</strong>
+                        <span>BCA 2nd Year, Block A</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <p>"I can check my fee status and attendance anytime from my phone. Very convenient system!"</p>
+                <div class="testimonial-author">
+                    <div class="avatar" style="background:#F5A623;">PP</div>
+                    <div>
+                        <strong>Priya Patel</strong>
+                        <span>BCA 2nd Year, Block B</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"The mess menu feature is great! I can plan my day knowing what food will be served."</p>
+                <div class="testimonial-author">
+                    <div class="avatar" style="background:#28a745;">RK</div>
+                    <div>
+                        <strong>Ravi Kumar</strong>
+                        <span>BCA 2nd Year, Block A</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== CALL TO ACTION ===== -->
+<section class="cta-section">
+    <div class="container cta-content">
+        <h2>Ready to Experience Smart Hostel Living?</h2>
+        <p>Login now to access your room details, fee status, complaints, and more!</p>
+        <a href="{{ url_for('login') }}" class="btn btn-white">
+            <i class="fas fa-sign-in-alt"></i> Login to Dashboard
+        </a>
+    </div>
+</section>
+
+{% endblock %}

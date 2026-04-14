@@ -1,0 +1,26 @@
+[
+    {
+        "roll_no": "BCA2023001",
+        "total_days": 120,
+        "present_days": 105,
+        "percentage": 87,
+        "leave_balance": 5,
+        "month": "July 2024"
+    },
+    {
+        "roll_no": "BCA2023002",
+        "total_days": 120,
+        "present_days": 96,
+        "percentage": 80,
+        "leave_balance": 3,
+        "month": "July 2024"
+    },
+    {
+        "roll_no": "BCA2023003",
+        "total_days": 120,
+        "present_days": 114,
+        "percentage": 95,
+        "leave_balance": 7,
+        "month": "July 2024"
+    }
+]

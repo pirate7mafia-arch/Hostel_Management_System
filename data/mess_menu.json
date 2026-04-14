@@ -1,0 +1,44 @@
+{
+    "Monday": {
+        "breakfast": "Poha + Chai + Banana",
+        "lunch": "Dal Tadka, Roti, Rice, Aloo Sabzi, Salad",
+        "snacks": "Samosa + Chai",
+        "dinner": "Paneer Butter Masala, Roti, Rice, Raita, Sweet"
+    },
+    "Tuesday": {
+        "breakfast": "Idli + Sambhar + Coconut Chutney",
+        "lunch": "Rajma, Rice, Roti, Green Salad, Pickle",
+        "snacks": "Bread Pakoda + Chai",
+        "dinner": "Mix Veg, Roti, Dal Fry, Rice, Buttermilk"
+    },
+    "Wednesday": {
+        "breakfast": "Aloo Paratha + Curd + Butter",
+        "lunch": "Chole, Rice, Roti, Pickle, Onion Salad",
+        "snacks": "Vada Pav + Chai",
+        "dinner": "Aloo Matar, Roti, Dal Fry, Rice, Raita"
+    },
+    "Thursday": {
+        "breakfast": "Upma + Chai + Biscuits",
+        "lunch": "Dal Makhani, Roti, Rice, Aloo Sabzi, Salad",
+        "snacks": "Popcorn + Cold Drink",
+        "dinner": "Kadhi Pakoda, Rice, Roti, Sweet Dish"
+    },
+    "Friday": {
+        "breakfast": "Puri Bhaji + Chai",
+        "lunch": "Veg Biryani, Raita, Papad, Salad",
+        "snacks": "Maggi + Chai",
+        "dinner": "Palak Paneer, Roti, Rice, Dal, Salad"
+    },
+    "Saturday": {
+        "breakfast": "Dosa + Sambhar + Chutney",
+        "lunch": "Aloo Jeera, Roti, Dal Tadka, Rice, Pickle",
+        "snacks": "Pakoda + Chai",
+        "dinner": "Special: Chole Bhature / Pav Bhaji, Sweet"
+    },
+    "Sunday": {
+        "breakfast": "Chole Kulche + Chai + Fruits",
+        "lunch": "Special Thali: Paneer Dish, Dal, Rice, Roti, Sweet, Papad",
+        "snacks": "Ice Cream / Fruit Salad",
+        "dinner": "Veg Pulao, Raita, Papad, Kheer"
+    }
+}

@@ -1,0 +1,47 @@
+[
+    {
+        "id": 1,
+        "roll_no": "BCA2023001",
+        "student_name": "Arjun Sharma",
+        "rating": 4,
+        "comment": "Food was good today! Dal tadka was excellent.",
+        "date": "2024-07-14",
+        "time": "09:30 PM"
+    },
+    {
+        "id": 2,
+        "roll_no": "BCA2023002",
+        "student_name": "Priya Patel",
+        "rating": 3,
+        "comment": "Idli was okay but could be softer. Sambhar was tasty.",
+        "date": "2024-07-13",
+        "time": "08:45 PM"
+    },
+    {
+        "id": 3,
+        "roll_no": "BCA2023003",
+        "student_name": "Ravi Kumar",
+        "rating": 5,
+        "comment": "Loved the Sunday special thali! Keep it up.",
+        "date": "2024-07-12",
+        "time": "10:00 PM"
+    },
+    {
+        "id": 4,
+        "roll_no": "BCA2023001",
+        "student_name": "Arjun Sharma",
+        "rating": 2,
+        "comment": "The rice was undercooked today. Please improve the quality.",
+        "date": "2024-07-11",
+        "time": "09:15 PM"
+    },
+    {
+        "id": 5,
+        "roll_no": "BCA2023002",
+        "student_name": "Priya Patel",
+        "rating": 4,
+        "comment": "Puri Bhaji was amazing! More such dishes please.",
+        "date": "2024-07-10",
+        "time": "08:30 PM"
+    }
+]

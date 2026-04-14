@@ -1,0 +1,44 @@
+[
+    {
+        "roll_no": "BCA2023001",
+        "name": "Arjun Sharma",
+        "father_name": "Rajesh Sharma",
+        "contact": "9876543210",
+        "email": "arjun.sharma@gmail.com",
+        "course": "BCA",
+        "year": "2nd Year",
+        "block": "A",
+        "room_no": "A-101",
+        "joining_date": "2023-07-15",
+        "city": "Ahmedabad",
+        "state": "Gujarat"
+    },
+    {
+        "roll_no": "BCA2023002",
+        "name": "Priya Patel",
+        "father_name": "Suresh Patel",
+        "contact": "9812345678",
+        "email": "priya.patel@gmail.com",
+        "course": "BCA",
+        "year": "2nd Year",
+        "block": "B",
+        "room_no": "B-204",
+        "joining_date": "2023-07-15",
+        "city": "Surat",
+        "state": "Gujarat"
+    },
+    {
+        "roll_no": "BCA2023003",
+        "name": "Ravi Kumar",
+        "father_name": "Sunil Kumar",
+        "contact": "9923456789",
+        "email": "ravi.kumar@gmail.com",
+        "course": "BCA",
+        "year": "2nd Year",
+        "block": "A",
+        "room_no": "A-305",
+        "joining_date": "2023-07-15",
+        "city": "Rajkot",
+        "state": "Gujarat"
+    }
+]

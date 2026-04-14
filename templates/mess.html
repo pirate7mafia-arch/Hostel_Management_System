@@ -1,0 +1,208 @@
+{% extends 'base.html' %}
+{% block title %}Mess Menu{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-utensils"></i> Weekly Mess Menu</h1>
+        <p>Nutritious and hygienic meals served 4 times a day!</p>
+    </div>
+</div>
+
+<section class="section">
+<div class="container">
+
+    <!-- Meal Timings Box -->
+    <div class="timings-box">
+        <h3><i class="fas fa-clock"></i> Meal Timings</h3>
+        <div class="timings-grid">
+            <div class="timing-item breakfast-timing">
+                <i class="fas fa-coffee"></i>
+                <strong>Breakfast</strong>
+                <span>7:30 AM – 9:00 AM</span>
+            </div>
+            <div class="timing-item lunch-timing">
+                <i class="fas fa-sun"></i>
+                <strong>Lunch</strong>
+                <span>12:30 PM – 2:00 PM</span>
+            </div>
+            <div class="timing-item snacks-timing">
+                <i class="fas fa-cookie-bite"></i>
+                <strong>Snacks</strong>
+                <span>5:00 PM – 6:00 PM</span>
+            </div>
+            <div class="timing-item dinner-timing">
+                <i class="fas fa-moon"></i>
+                <strong>Dinner</strong>
+                <span>7:30 PM – 9:30 PM</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Day Tab Switcher -->
+    <div class="day-tabs" id="dayTabs">
+        <button class="day-tab active" onclick="showDay('Monday')">Mon</button>
+        <button class="day-tab" onclick="showDay('Tuesday')">Tue</button>
+        <button class="day-tab" onclick="showDay('Wednesday')">Wed</button>
+        <button class="day-tab" onclick="showDay('Thursday')">Thu</button>
+        <button class="day-tab" onclick="showDay('Friday')">Fri</button>
+        <button class="day-tab" onclick="showDay('Saturday')">Sat</button>
+        <button class="day-tab sunday-tab" onclick="showDay('Sunday')">Sun ⭐</button>
+    </div>
+
+    <!-- Menu Cards for each day -->
+    {% for day, meals in menu.items() %}
+    <div class="day-menu" id="menu-{{ day }}" style="{% if day != 'Monday' %}display:none;{% endif %}">
+        <h3 class="day-title"><i class="fas fa-calendar-day"></i> {{ day }}'s Menu</h3>
+
+        <div class="meals-grid">
+            <!-- Breakfast -->
+            <div class="meal-card breakfast-card">
+                <div class="meal-header">
+                    <i class="fas fa-coffee"></i>
+                    <span>Breakfast</span>
+                    <small>7:30 – 9:00 AM</small>
+                </div>
+                <p class="meal-items">{{ meals.breakfast }}</p>
+            </div>
+
+            <!-- Lunch -->
+            <div class="meal-card lunch-card">
+                <div class="meal-header">
+                    <i class="fas fa-sun"></i>
+                    <span>Lunch</span>
+                    <small>12:30 – 2:00 PM</small>
+                </div>
+                <p class="meal-items">{{ meals.lunch }}</p>
+            </div>
+
+            <!-- Snacks -->
+            <div class="meal-card snacks-card">
+                <div class="meal-header">
+                    <i class="fas fa-cookie-bite"></i>
+                    <span>Snacks</span>
+                    <small>5:00 – 6:00 PM</small>
+                </div>
+                <p class="meal-items">{{ meals.snacks }}</p>
+            </div>
+
+            <!-- Dinner -->
+            <div class="meal-card dinner-card">
+                <div class="meal-header">
+                    <i class="fas fa-moon"></i>
+                    <span>Dinner</span>
+                    <small>7:30 – 9:30 PM</small>
+                </div>
+                <p class="meal-items">{{ meals.dinner }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- ===== Food Feedback Section ===== -->
+    <div class="card" style="margin-top:3rem;">
+        <h3 class="card-title"><i class="fas fa-star"></i> Rate Today's Meal</h3>
+
+        {% if session.get('user_id') %}
+            <form action="{{ url_for('submit_feedback') }}" method="POST" id="feedbackForm">
+
+                <!-- Star Rating Widget -->
+                <div class="form-group">
+                    <label class="form-label">Your Rating</label>
+                    <div class="star-rating">
+                        <input type="radio" id="star5" name="rating" value="5">
+                        <label for="star5" title="Excellent"><i class="fas fa-star"></i></label>
+
+                        <input type="radio" id="star4" name="rating" value="4">
+                        <label for="star4" title="Good"><i class="fas fa-star"></i></label>
+
+                        <input type="radio" id="star3" name="rating" value="3">
+                        <label for="star3" title="Average"><i class="fas fa-star"></i></label>
+
+                        <input type="radio" id="star2" name="rating" value="2">
+                        <label for="star2" title="Poor"><i class="fas fa-star"></i></label>
+
+                        <input type="radio" id="star1" name="rating" value="1">
+                        <label for="star1" title="Very Poor"><i class="fas fa-star"></i></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Your Comment</label>
+                    <textarea name="comment" class="form-input form-textarea"
+                        placeholder="Write your feedback about today's meal..." required
+                        style="height:100px;"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Submit Feedback
+                </button>
+            </form>
+        {% else %}
+            <p style="color:#666; text-align:center; padding:1rem;">
+                <a href="{{ url_for('login') }}" style="color:#1A3C6E; font-weight:600;">Login</a>
+                to submit your feedback.
+            </p>
+        {% endif %}
+    </div>
+
+    <!-- ===== Recent Feedbacks ===== -->
+    <div class="card" style="margin-top:2rem;">
+        <h3 class="card-title"><i class="fas fa-comments"></i> Recent Feedback</h3>
+
+        {% if feedback %}
+            {% for fb in feedback %}
+            <div class="feedback-item">
+                <div class="feedback-header">
+                    <div class="feedback-avatar">{{ fb.student_name[0] }}</div>
+                    <div class="feedback-meta">
+                        <strong>{{ fb.student_name }}</strong>
+                        <span>{{ fb.date }} at {{ fb.time }}</span>
+                    </div>
+                    <div class="feedback-stars">
+                        {% for i in range(fb.rating) %}
+                            <i class="fas fa-star" style="color:#F5A623;"></i>
+                        {% endfor %}
+                        {% for i in range(5 - fb.rating) %}
+                            <i class="fas fa-star" style="color:#ddd;"></i>
+                        {% endfor %}
+                    </div>
+                </div>
+                <p class="feedback-comment">{{ fb.comment }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p style="color:#666; text-align:center;">No feedback yet. Be the first to share!</p>
+        {% endif %}
+    </div>
+
+</div>
+</section>
+
+{% block extra_js %}
+<script>
+    // Switch visible day menu when tab is clicked
+    function showDay(day) {
+        // Hide all day menus
+        var allMenus = document.querySelectorAll('.day-menu');
+        allMenus.forEach(function(menu) {
+            menu.style.display = 'none';
+        });
+
+        // Remove 'active' class from all tabs
+        var allTabs = document.querySelectorAll('.day-tab');
+        allTabs.forEach(function(tab) {
+            tab.classList.remove('active');
+        });
+
+        // Show the selected day's menu
+        document.getElementById('menu-' + day).style.display = 'block';
+
+        // Mark the clicked tab as active
+        event.target.classList.add('active');
+    }
+</script>
+{% endblock %}
+
+{% endblock %}

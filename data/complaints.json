@@ -1,0 +1,54 @@
+[
+    {
+        "id": 1,
+        "roll_no": "BCA2023001",
+        "student_name": "Arjun Sharma",
+        "room_no": "A-101",
+        "category": "Maintenance",
+        "title": "Broken Window",
+        "description": "The window in my room is broken and needs immediate repair.",
+        "urgency": "High",
+        "status": "Resolved",
+        "date": "2024-07-01",
+        "time": "10:30 AM"
+    },
+    {
+        "id": 2,
+        "roll_no": "BCA2023002",
+        "student_name": "Priya Patel",
+        "room_no": "B-204",
+        "category": "Plumbing",
+        "title": "Leaking Tap",
+        "description": "The tap in the bathroom is leaking continuously and wasting water.",
+        "urgency": "Medium",
+        "status": "In Progress",
+        "date": "2024-07-05",
+        "time": "02:15 PM"
+    },
+    {
+        "id": 3,
+        "roll_no": "BCA2023001",
+        "student_name": "Arjun Sharma",
+        "room_no": "A-101",
+        "category": "Electrical",
+        "title": "Fan Not Working",
+        "description": "The ceiling fan in room A-101 stopped working since last night.",
+        "urgency": "High",
+        "status": "Pending",
+        "date": "2024-07-10",
+        "time": "09:00 AM"
+    },
+    {
+        "id": 4,
+        "roll_no": "BCA2023003",
+        "student_name": "Ravi Kumar",
+        "room_no": "A-305",
+        "category": "Mess Food",
+        "title": "Food Quality Issue",
+        "description": "The dal served at lunch today was not properly cooked.",
+        "urgency": "Low",
+        "status": "Pending",
+        "date": "2024-07-12",
+        "time": "03:00 PM"
+    }
+]

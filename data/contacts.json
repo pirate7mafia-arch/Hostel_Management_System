@@ -1,0 +1,12 @@
+[
+    {
+        "id": 1,
+        "name": "Arjun Sharma",
+        "roll_no": "BCA2023001",
+        "email": "arjun.sharma@gmail.com",
+        "subject": "Fee Payment Query",
+        "message": "I have a query regarding the hostel fee payment for next semester.",
+        "date": "2024-07-10",
+        "time": "11:30 AM"
+    }
+]

@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block title %}Notice Board{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-bullhorn"></i> Notice Board</h1>
+        <p>Stay updated with the latest hostel announcements and events.</p>
+    </div>
+</div>
+
+<section class="section">
+<div class="container">
+
+    <!-- Filter Buttons -->
+    <div class="filter-tabs">
+        <a href="{{ url_for('notices') }}?filter=All"
+           class="filter-btn {% if active_filter == 'All' %}active{% endif %}">
+            <i class="fas fa-th"></i> All
+        </a>
+        <a href="{{ url_for('notices') }}?filter=Exam"
+           class="filter-btn {% if active_filter == 'Exam' %}active{% endif %}">
+            <i class="fas fa-book"></i> Exam
+        </a>
+        <a href="{{ url_for('notices') }}?filter=Event"
+           class="filter-btn {% if active_filter == 'Event' %}active{% endif %}">
+            <i class="fas fa-calendar-star"></i> Event
+        </a>
+        <a href="{{ url_for('notices') }}?filter=Maintenance"
+           class="filter-btn {% if active_filter == 'Maintenance' %}active{% endif %}">
+            <i class="fas fa-tools"></i> Maintenance
+        </a>
+        <a href="{{ url_for('notices') }}?filter=General"
+           class="filter-btn {% if active_filter == 'General' %}active{% endif %}">
+            <i class="fas fa-info-circle"></i> General
+        </a>
+    </div>
+
+    <!-- Notices Grid -->
+    {% if notices %}
+        <div class="notices-grid">
+            {% for notice in notices %}
+            <div class="notice-card notice-{{ notice.category | lower }}
+                         {% if notice.pinned %}notice-pinned{% endif %}">
+
+                <!-- Pinned Badge -->
+                {% if notice.pinned %}
+                    <div class="pinned-badge">
+                        <i class="fas fa-thumbtack"></i> Pinned
+                    </div>
+                {% endif %}
+
+                <!-- Category Tag -->
+                <div class="notice-category-tag notice-tag-{{ notice.category | lower }}">
+                    {% if notice.category == 'Exam' %}<i class="fas fa-book"></i>
+                    {% elif notice.category == 'Event' %}<i class="fas fa-calendar-star"></i>
+                    {% elif notice.category == 'Maintenance' %}<i class="fas fa-tools"></i>
+                    {% else %}<i class="fas fa-info-circle"></i>{% endif %}
+                    {{ notice.category }}
+                </div>
+
+                <h3 class="notice-title">{{ notice.title }}</h3>
+                <p class="notice-date"><i class="fas fa-calendar"></i> {{ notice.date }}</p>
+
+                <!-- Short preview of description (first 100 chars) -->
+                <p class="notice-preview" id="preview-{{ notice.id }}">
+                    {{ notice.description[:110] }}{% if notice.description|length > 110 %}...{% endif %}
+                </p>
+
+                <!-- Full description (hidden by default) -->
+                <p class="notice-full" id="full-{{ notice.id }}" style="display:none;">
+                    {{ notice.description }}
+                </p>
+
+                <!-- Read More / Show Less toggle button -->
+                {% if notice.description|length > 110 %}
+                <button class="read-more-btn"
+                    onclick="toggleNotice({{ notice.id }})"
+                    id="btn-{{ notice.id }}">
+                    Read More <i class="fas fa-chevron-down"></i>
+                </button>
+                {% endif %}
+
+                <p class="notice-author"><i class="fas fa-user"></i> Posted by: {{ notice.author }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-bell-slash fa-3x" style="color:#ccc;"></i>
+            <p>No notices available in this category.</p>
+        </div>
+    {% endif %}
+
+</div>
+</section>
+
+{% block extra_js %}
+<script>
+    // Toggle between short preview and full notice text
+    function toggleNotice(id) {
+        var preview = document.getElementById('preview-' + id);
+        var full    = document.getElementById('full-' + id);
+        var btn     = document.getElementById('btn-' + id);
+
+        if (full.style.display === 'none') {
+            // Show full text
+            preview.style.display = 'none';
+            full.style.display    = 'block';
+            btn.innerHTML = 'Show Less <i class="fas fa-chevron-up"></i>';
+        } else {
+            // Show short preview again
+            preview.style.display = 'block';
+            full.style.display    = 'none';
+            btn.innerHTML = 'Read More <i class="fas fa-chevron-down"></i>';
+        }
+    }
+</script>
+{% endblock %}
+
+{% endblock %}

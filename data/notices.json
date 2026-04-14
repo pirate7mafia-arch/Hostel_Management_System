@@ -1,0 +1,56 @@
+[
+    {
+        "id": 1,
+        "title": "Semester Exam Schedule Announced",
+        "category": "Exam",
+        "date": "2024-07-15",
+        "description": "The semester examinations will begin from August 1st, 2024. Students are advised to prepare accordingly. Exam timetable is available on the notice board. All students must carry their ID cards during exams.",
+        "pinned": true,
+        "author": "Admin"
+    },
+    {
+        "id": 2,
+        "title": "Hostel Day Celebration - August 10th",
+        "category": "Event",
+        "date": "2024-07-12",
+        "description": "NivasSync Hostel is organizing the annual Hostel Day on August 10th, 2024. Cultural programs, sports events, and food stalls will be arranged. All students are invited to participate and showcase their talents.",
+        "pinned": true,
+        "author": "Admin"
+    },
+    {
+        "id": 3,
+        "title": "Water Supply Maintenance on July 20th",
+        "category": "Maintenance",
+        "date": "2024-07-10",
+        "description": "Due to maintenance work on the water pipeline, water supply will be interrupted from 9 AM to 2 PM on July 20th, 2024. Students are advised to store sufficient water beforehand. Inconvenience is regretted.",
+        "pinned": false,
+        "author": "Admin"
+    },
+    {
+        "id": 4,
+        "title": "New Library Books Available",
+        "category": "General",
+        "date": "2024-07-08",
+        "description": "New books on Python Programming, Data Structures, and Web Development have been added to the hostel library. Students can borrow books from 9 AM to 5 PM on weekdays by showing their hostel ID.",
+        "pinned": false,
+        "author": "Admin"
+    },
+    {
+        "id": 5,
+        "title": "Anti-Ragging Committee Meeting",
+        "category": "General",
+        "date": "2024-07-05",
+        "description": "The Anti-Ragging Committee will hold its monthly meeting on July 25th at 4 PM in the hostel conference room. Any student facing ragging issues can directly contact the warden at 9876500001.",
+        "pinned": false,
+        "author": "Admin"
+    },
+    {
+        "id": 6,
+        "title": "Sports Week from July 22 to July 28",
+        "category": "Event",
+        "date": "2024-07-03",
+        "description": "Annual Sports Week will be held from July 22nd to July 28th. Events include Cricket, Badminton, Table Tennis, Chess, and Carrom. Registration forms are available at the warden's office. Last date: July 19th.",
+        "pinned": false,
+        "author": "Admin"
+    }
+]
